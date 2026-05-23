@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EDSP + Agentic AI — Master Study Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#070d1a;color:#e2e8f0;min-height:100vh;font-size:14px}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;font-weight:900;color:#fff}
+h2{font-size:16px;font-weight:700;color:#fff;margin-bottom:10px}
+h3{font-size:14px;font-weight:700;color:#a5b4fc;margin-bottom:6px}
+p{color:#94a3b8;line-height:1.65;margin-bottom:8px}
+b{color:#e2e8f0}
+ul{padding-left:18px;color:#94a3b8;line-height:1.8}
+li{margin-bottom:2px}
+strong{color:#c084fc}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:#111827;padding:4px;border-radius:12px;margin-bottom:20px}
+.tab{padding:7px 13px;border-radius:8px;border:none;background:transparent;color:#64748b;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+.tab:hover{background:#1e293b;color:#e2e8f0}
+.tab.active{background:#1d4ed8;color:#fff}
+.panel{display:none}.panel.active{display:block}
+
+/* Accordion */
+.acc{border-radius:12px;overflow:hidden;margin-bottom:8px;border:1px solid}
+.acc-head{width:100%;text-align:left;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:none;background:transparent;font-size:13px;font-weight:700;color:#e2e8f0;transition:.15s}
+.acc-head:hover{filter:brightness(1.12)}
+.acc-body{padding:16px;display:none;border-top:1px solid rgba(255,255,255,.06)}
+.acc-body.open{display:block}
+.arr{font-size:10px;color:#475569;flex-shrink:0;margin-left:8px}
+
+/* Inner accordion */
+.inner{background:#0f172a;border:1px solid #1e293b;border-radius:8px;margin-bottom:6px;overflow:hidden}
+.inner-h{width:100%;text-align:left;padding:9px 13px;display:flex;justify-content:space-between;cursor:pointer;border:none;background:transparent;font-size:12px;font-weight:600;color:#94a3b8;transition:.15s}
+.inner-h:hover{color:#e2e8f0}
+.inner-b{padding:10px 13px;display:none;border-top:1px solid #1e293b}
+.inner-b.open{display:block}
+
+/* Colors */
+.c-b{background:#0c1628;border-color:#1e40af}.c-b .acc-head{background:#0c1628}
+.c-p{background:#120829;border-color:#5b21b6}.c-p .acc-head{background:#120829}
+.c-g{background:#061a10;border-color:#15803d}.c-g .acc-head{background:#061a10}
+.c-y{background:#1a1200;border-color:#a16207}.c-y .acc-head{background:#1a1200}
+.c-r{background:#1a0505;border-color:#991b1b}.c-r .acc-head{background:#1a0505}
+.c-t{background:#021616;border-color:#0f766e}.c-t .acc-head{background:#021616}
+.c-i{background:#090e2a;border-color:#3730a3}.c-i .acc-head{background:#090e2a}
+.c-o{background:#1a0e00;border-color:#9a3412}.c-o .acc-head{background:#1a0e00}
+.c-s{background:#0f172a;border-color:#334155}.c-s .acc-head{background:#0f172a}
+
+.lb{color:#60a5fa}.lp{color:#c084fc}.lg{color:#4ade80}.ly{color:#fbbf24}
+.lr{color:#f87171}.lt{color:#2dd4bf}.li{color:#818cf8}.lo{color:#fb923c}
+
+/* Pre */
+pre{background:#020817;color:#86efac;font-size:11px;padding:13px;border-radius:8px;overflow-x:auto;line-height:1.7;margin-top:8px;border:1px solid #1e3a1e;font-family:'Courier New',monospace}
+
+/* Table */
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}
+th{background:#1e293b;color:#94a3b8;padding:8px 10px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td{padding:8px 10px;border-bottom:1px solid #1e293b;color:#94a3b8;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#0f172a}
+
+/* Info boxes */
+.box{padding:10px 14px;border-radius:9px;font-size:13px;margin:8px 0;border:1px solid}
+.box-b{background:#0c1628;border-color:#1e40af;color:#93c5fd}
+.box-g{background:#061a10;border-color:#15803d;color:#86efac}
+.box-y{background:#1a1200;border-color:#a16207;color:#fde68a}
+.box-r{background:#1a0505;border-color:#991b1b;color:#fca5a5}
+.box-p{background:#120829;border-color:#5b21b6;color:#d8b4fe}
+
+/* Badges */
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700}
+.badge-b{background:#1e40af;color:#bfdbfe}
+.badge-g{background:#15803d;color:#bbf7d0}
+.badge-y{background:#a16207;color:#fef08a}
+.badge-r{background:#991b1b;color:#fecaca}
+.badge-p{background:#5b21b6;color:#ede9fe}
+.badge-t{background:#0f766e;color:#ccfbf1}
+
+/* Grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.bx{background:#0f172a;border:1px solid #1e293b;border-radius:9px;padding:13px}
+
+/* Week card */
+.week{background:#0f172a;border:1px solid #1e293b;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.week-h{padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;border:none;background:transparent;width:100%;text-align:left}
+.week-b{padding:0 16px 16px;display:none}
+.week-b.open{display:block}
+
+/* Project cards */
+.proj{border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid}
+
+/* Number list */
+ol{padding-left:18px;color:#94a3b8;line-height:1.9}
+ol li{margin-bottom:2px}
+
+/* Sep */
+.sep{height:1px;background:#1e293b;margin:14px 0}
+.label{font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+
+/* Q number */
+.qnum{display:inline-block;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-size:12px;font-weight:900;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div style="margin-bottom:20px">
+  <div style="font-size:11px;color:#475569;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Master Study Guide</div>
+  <h1>Enterprise Data Platform + Agentic AI</h1>
+  <p style="margin-top:6px;font-size:13px">Databricks · Unity Catalog · One Enterprise Data Lake · Agent Orchestration · MCP · Security · Observability</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+    <span class="badge badge-b">Databricks / Lakehouse</span>
+    <span class="badge badge-p">Unity Catalog</span>
+    <span class="badge badge-g">Agent Orchestration</span>
+    <span class="badge badge-y">APIs + MCP</span>
+    <span class="badge badge-t">Security + Governance</span>
+    <span class="badge badge-r">Interview Ready</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('exec')">📋 Overview</button>
+  <button class="tab" onclick="showTab('concepts')">📚 Core Concepts</button>
+  <button class="tab" onclick="showTab('roadmap')">🗓️ 6-Week Plan</button>
+  <button class="tab" onclick="showTab('projects')">🔨 Projects</button>
+  <button class="tab" onclick="showTab('interview')">🎯 Interview Prep</button>
+  <button class="tab" onclick="showTab('cheatsheet')">⚡ Cheat Sheet</button>
+  <button class="tab" onclick="showTab('final')">🏆 Final Summary</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EXECUTIVE SUMMARY -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="panel-exec" class="panel active">
+
+  <div class="box box-b" style="margin-bottom:16px">
+    <b>One sentence:</b> An Enterprise Data & AI Platform (EDSP) is a governed, unified data layer that enterprise AI agents query, write, and orchestrate across — so that every team works from one secure, observable source of truth instead of scattered siloed data.
+  </div>
+
+  <div class="acc c-b">
+    <button class="acc-head" onclick="tog(this)">The Platform in Simple Language<span class="arr">▼</span></button>
+    <div class="acc-body">
+      <p>Imagine your company has data everywhere — sales in one database, operations in another, finance in a spreadsheet, customer data in a cloud app. Nobody trusts anyone else's numbers. Analysts spend 60% of their time finding and cleaning data instead of using it.</p>
+      <p>An Enterprise Data Platform solves this by creating <b>one governed data lake</b> where all data lands, gets cleaned, and becomes queryable by any authorized team. <b>Databricks</b> is the compute engine. <b>Delta Lake</b> is the storage format that makes it reliable. <b>Unity Catalog</b> is the governance layer that controls who can see what.</p>
+      <p>On top of that foundation, an <b>agentic AI layer</b> lets users ask questions in natural language, trigger workflows, and get answers — without needing to know SQL or which table holds the data.</p>
+      <table>
+        <tr><th>Layer</th><th>What it does</th><th>Key technology</th></tr>
+        <tr><td>Storage</td><td>Holds all data cheaply in open formats</td><td>S3/ADLS + Delta Lake</td></tr>
+        <tr><td>Compute</td><td>Runs SQL, ML, pipelines on that data</td><td>Databricks (Spark + Photon)</td></tr>
+        <tr><td>Governance</td><td>Controls who sees what, logs everything</td><td>Unity Catalog</td></tr>
+        <tr><td>Integration</td><td>Connects tools, systems, external APIs</td><td>REST API, CLI, MCP, Terraform</td></tr>
+        <tr><td>AI / Agents</td><td>NL queries, workflow orchestration, automation</td><td>LLMs + LangGraph + NIM</td></tr>
+        <tr><td>Observability</td><td>Monitors health, cost, audit, alerts</td><td>System tables, Grafana, OTel</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="acc c-p">
+    <button class="acc-head" onclick="tog(this)">How Data Platform + AI Agent Layer Fit Together<span class="arr">▼</span></button>
+    <div class="acc-body">
+      <p>The data platform and the agent layer are separate but deeply connected. Think of it like this:</p>
+      <div class="g2" style="margin:10px 0">
+        <div class="bx"><div class="label lb">Data Platform</div><p>The <b>foundation</b>. Stores, cleans, governs, and exposes data. It does not know about intent or workflows — it just answers queries reliably and securely.</p></div>
+        <div class="bx"><div class="label lp">Agent Layer</div><p>The <b>brain</b>. Understands user intent, plans multi-step workflows, calls the data platform as a tool, handles approvals, and returns answers.</p></div>
+      </div>
+      <p>The agent layer calls the data platform through tools: <code style="color:#86efac">run_sql()</code>, <code style="color:#86efac">get_schema()</code>, <code style="color:#86efac">trigger_pipeline()</code>. The platform enforces governance at the query level — the agent never bypasses security because security lives in the data layer, not the agent.</p>
+      <div class="box box-g"><b>Key insight:</b> Governance must be in the data layer, not the agent layer. If you put access control in the agent prompt, a jailbreak bypasses it. If it's in Unity Catalog, nothing bypasses it.</div>
+    </div>
+  </div>
+
+  <div class="acc c-g">
+    <button class="acc-head" onclick="tog(this)">Three Layers — Platform vs Orchestration vs Agent Marketplace<span class="arr">▼</span></button>
+    <div class="acc-body">
+      <table>
+        <tr><th>Layer</th><th>What it is</th><th>Analogy</th><th>Example</th></tr>
+        <tr><td><b style="color:#4ade80">Data Platform</b></td><td>Governed storage + compute. Tables, schemas, pipelines. Answers SQL queries.</td><td>A library with catalogued books and security guards</td><td>Databricks + Unity Catalog + Delta tables</td></tr>
+        <tr><td><b style="color:#818cf8">Orchestration Layer</b></td><td>Runs multi-step workflows. Handles state, retries, HITL approvals, routing.</td><td>A project manager who coordinates multiple specialists</td><td>LangGraph, Temporal, Databricks Workflows</td></tr>
+        <tr><td><b style="color:#fbbf24">Agent Marketplace</b></td><td>Reusable, discoverable agents with defined capabilities. Teams can publish and consume agents like APIs.</td><td>An app store for automation tools</td><td>NVIDIA AI Blueprint catalog, internal agent registry</td></tr>
+      </table>
+      <p style="margin-top:10px">In a mature EDSP: the <b>platform</b> is the stable foundation, the <b>orchestration layer</b> handles complex workflows, and the <b>marketplace</b> lets teams reuse proven agents instead of rebuilding them.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CORE CONCEPTS -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="panel-concepts" class="panel">
+  <div class="box box-b" style="margin-bottom:14px"><b>Study these in order.</b> Each concept builds on the previous. Don't skip to agents before understanding Delta Lake and Unity Catalog — governance is the foundation everything else depends on.</div>
+  <div id="concepts-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- ROADMAP -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="panel-roadmap" class="panel">
+  <div class="box box-b" style="margin-bottom:14px"><b>6-week plan.</b> ~2 hours/day. Each week ends with a checkpoint. Don't skip the hands-on tasks — reading without building doesn't stick.</div>
+  <div id="roadmap-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- PROJECTS -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="panel-projects" class="panel">
+  <div class="box box-b" style="margin-bottom:14px"><b>3 portfolio projects.</b> Each one demonstrates a layer of the stack. Together they cover the full EDSP + agent story you'll need to tell in interviews.</div>
+  <div id="projects-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- INTERVIEW PREP -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="panel-interview" class="panel">
+  <div class="box box-b" style="margin-bottom:14px"><b>45 questions total.</b> Technical, system design, and scenario-based. Answers are structured — read them, then try to answer without looking.</div>
+
+  <div style="display:flex;gap:4px;background:#111827;padding:4px;border-radius:10px;margin-bottom:14px">
+    <button class="tab active" onclick="showIQ('tech')" id="iq-tech" style="font-size:11px">📡 25 Technical</button>
+    <button class="tab" onclick="showIQ('design')" id="iq-design" style="font-size:11px">🏗️ 10 System Design</button>
+    <button class="tab" onclick="showIQ('scenario')" id="iq-scenario" style="font-size:11px">🔥 10 Scenario</button>
+  </div>
+
+  <div id="iq-panel-tech" class="iq-panel"><div id="tech-list"></div></div>
+  <div id="iq-panel-design" class="iq-panel" style="display:none"><div id="design-list"></div></div>
+  <div id="iq-panel-scenario" class="iq-panel" style="display:none"><div id="scenario-list"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHEAT SHEET -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="panel-cheatsheet" class="panel">
+  <div id="cheatsheet-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- FINAL SUMMARY -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="panel-final" class="panel">
+  <div id="final-container"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ─── UTILITIES ───────────────────────────────────────────────────
+function tog(btn){
+  var b=btn.nextElementSibling, open=b.classList.toggle('open');
+  btn.querySelector('.arr').textContent=open?'▲':'▼';
+}
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.tabs .tab').forEach(function(t){t.classList.remove('active')});
+  document.getElementById('panel-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+function showIQ(id){
+  document.querySelectorAll('.iq-panel').forEach(function(p){p.style.display='none'});
+  document.getElementById('iq-panel-'+id).style.display='block';
+  ['tech','design','scenario'].forEach(function(x){
+    var el=document.getElementById('iq-'+x);
+    if(el)el.classList.toggle('active', x===id);
+  });
+}
+function togWeek(btn){
+  var b=btn.nextElementSibling;
+  b.classList.toggle('open');
+}
+function togInner(btn){
+  var b=btn.nextElementSibling;
+  b.classList.toggle('open');
+  btn.querySelector('span').textContent=b.classList.contains('open')?'▲':'▼';
+}
+
+function mkAcc(color,title,html){
+  return '<div class="acc c-'+color+'"><button class="acc-head" onclick="tog(this)">'+title+'<span class="arr">▼</span></button><div class="acc-body">'+html+'</div></div>';
+}
+function mkInner(title,html){
+  return '<div class="inner"><button class="inner-h" onclick="togInner(this)">'+title+'<span style="font-size:10px;color:#475569">▼</span></button><div class="inner-b"><div style="font-size:12px;color:#94a3b8;line-height:1.7">'+html+'</div></div></div>';
+}
+function mkQ(n,q,a,color){
+  color=color||'i';
+  var map={b:'#60a5fa',p:'#c084fc',g:'#4ade80',y:'#fbbf24',r:'#f87171',t:'#2dd4bf',i:'#818cf8',o:'#fb923c'};
+  var col=map[color]||map.i;
+  var h='<div class="acc c-'+color+'" style="margin-bottom:8px"><button class="acc-head" onclick="tog(this)">'
+      +'<span style="color:'+col+';font-size:12px;font-weight:900;margin-right:8px;flex-shrink:0">Q'+n+'</span>'
+      +'<span style="font-size:13px">'+q+'</span>'
+      +'<span class="arr">▼</span></button>'
+      +'<div class="acc-body"><p style="font-size:13px;line-height:1.7;color:#94a3b8">'+a+'</p></div></div>';
+  return h;
+}
+
+// ─── CONCEPTS DATA ───────────────────────────────────────────────
+var CONCEPTS=[
+{color:'b',title:'1. Databricks Fundamentals',
+what:'Databricks is a unified analytics platform that combines data engineering, data science, and machine learning. It runs on cloud infrastructure (AWS, Azure, GCP) using Apache Spark as the compute engine, with a hosted workspace that provides notebooks, jobs, SQL warehouses, and cluster management.',
+why:'It is the compute backbone of the enterprise data platform. Every pipeline, query, model training, and agent tool call runs on Databricks compute.',
+fits:'Sits at the base of the stack. Everything else — Delta Lake, Unity Catalog, pipelines, agents — runs on or through Databricks.',
+learn:'Cluster types and when to use each. SQL warehouses vs all-purpose clusters. DBU pricing. Photon engine. Notebook basics.',
+interview:['What is the difference between an all-purpose cluster and a job cluster?','When would you use a SQL warehouse vs an all-purpose cluster?','What is Photon and when does it help?','Explain DBU pricing in simple terms.'],
+exercise:'Create a free Databricks Community Edition account. Load a CSV file into a notebook, register it as a Delta table, and run a GROUP BY query. Check the cluster metrics.',
+code:`# Load CSV → Delta table
+df = spark.read.csv("/FileStore/sales.csv", header=True, inferSchema=True)
+df.write.format("delta").mode("overwrite").saveAsTable("bronze.raw_sales")
+
+# Query
+spark.sql("SELECT region, SUM(revenue) FROM bronze.raw_sales GROUP BY region").show()`
+},
+{color:'p',title:'2. Lakehouse Architecture & Delta Lake',
+what:'A Lakehouse combines the low-cost open storage of a data lake with the reliability and governance of a data warehouse. Delta Lake is the open-source storage format that makes this possible — it adds ACID transactions, schema enforcement, versioning (time travel), and change data capture on top of Parquet files stored in cloud object storage.',
+why:'Without Delta Lake, data lakes are unreliable — corrupt writes, no schema enforcement, no rollbacks. Delta Lake makes the storage layer production-ready.',
+fits:'Delta Lake IS the data storage layer. Every table in the platform is a Delta table. The Medallion architecture (Bronze/Silver/Gold) organizes data quality tiers on top of Delta.',
+learn:'Delta transaction log (the _delta_log folder). ACID guarantees. Time travel (VERSION AS OF). Schema evolution with mergeSchema. Z-ordering for query performance. OPTIMIZE and VACUUM commands.',
+interview:['How does Delta Lake provide ACID transactions on object storage?','What is the transaction log and why does it matter?','How do you roll back a bad write in Delta Lake?','Explain Bronze, Silver, Gold — when does data move between tiers?'],
+exercise:'Create a Bronze table. Write bad data to it. Use time travel to query the state before the bad write. Then MERGE new records in.',
+code:`-- Time travel
+SELECT * FROM silver.transactions VERSION AS OF 5;
+SELECT * FROM silver.transactions TIMESTAMP AS OF '2024-01-01';
+
+-- Upsert (CDC pattern)
+MERGE INTO silver.customers AS target
+USING bronze.cdc_feed AS source
+ON target.id = source.id
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
+
+-- OPTIMIZE + Z-ordering for query speed
+OPTIMIZE silver.transactions ZORDER BY (customer_id, date);`
+},
+{color:'g',title:'3. Unity Catalog & Governance',
+what:'Unity Catalog (UC) is Databricks\' unified governance layer. It provides a single metastore across all workspaces with a three-level namespace (catalog.schema.table), centralized RBAC, row/column-level security, automatic data lineage, and complete audit logging.',
+why:'In enterprise environments, data access control is not optional. Without UC, every workspace has its own Hive metastore with no cross-workspace governance. UC solves multi-workspace, multi-team, multi-cloud governance from one place.',
+fits:'UC sits between compute (Databricks clusters) and storage (Delta tables). Every query goes through UC for access control. The agent layer queries through UC — it cannot bypass it.',
+learn:'Three-level namespace. GRANT/REVOKE syntax. Row access policies. Column masks. Lineage graph. system.access.audit table. External locations and storage credentials.',
+interview:['How does Unity Catalog differ from the old Hive Metastore?','How do you implement row-level security for a multi-tenant dataset?','How do you trace the lineage of a Gold table back to raw sources?','How would you audit who accessed a sensitive table last week?'],
+exercise:'Create catalog → schema → table in UC. Grant SELECT to a group. Add a row access policy that filters rows by current_user(). Query the audit log.',
+code:`-- Three-level namespace
+USE CATALOG prod_catalog;
+CREATE SCHEMA IF NOT EXISTS finance;
+CREATE TABLE finance.transactions USING DELTA AS SELECT * FROM bronze.raw;
+
+-- RBAC
+GRANT USE CATALOG ON CATALOG prod_catalog TO analysts;
+GRANT USE SCHEMA ON SCHEMA finance TO analysts;
+GRANT SELECT ON TABLE finance.transactions TO analysts;
+
+-- Row filter (each user sees only their region)
+CREATE ROW ACCESS POLICY region_filter
+  AS (region STRING) RETURNS BOOLEAN
+  RETURN region = current_user() OR is_account_group_member('data-admins');
+ALTER TABLE finance.transactions SET ROW FILTER region_filter ON (region);
+
+-- Audit log
+SELECT event_time, user_identity, action_name, request_params
+FROM system.access.audit
+WHERE action_name = 'commandSubmit'
+  AND request_params LIKE '%transactions%'
+ORDER BY event_time DESC LIMIT 20;`
+},
+{color:'y',title:'4. ETL / ELT and Data Pipelines',
+what:'ETL (Extract-Transform-Load) and ELT (Extract-Load-Transform) are patterns for moving data from sources into the lake. Databricks supports both through Auto Loader (incremental file ingestion), Delta Live Tables (declarative pipeline framework), and Lakeflow (workflow orchestration). DLT adds data quality expectations as first-class concepts.',
+why:'Raw data is always dirty. Pipelines transform it into reliable, governed assets. Without pipelines, analysts are cleaning data manually instead of using it.',
+fits:'Pipelines produce Bronze → Silver → Gold tables. They feed the governed data that agents and BI tools query.',
+learn:'Auto Loader with checkpointing. DLT LIVE TABLE syntax. Expectations (CONSTRAINT ... EXPECT ... ON VIOLATION). MERGE INTO for CDC. Schema drift handling. Lakeflow for orchestration.',
+interview:['How does Auto Loader handle duplicate processing?','What is a DLT Expectation and what happens when it fails?','How do you handle schema drift in an ingestion pipeline?','What is the difference between DLT Triggered and Continuous modes?'],
+exercise:'Build a pipeline: Auto Loader reads CSV files from a folder → Bronze DLT table → Silver DLT table with an Expectation that drops rows where amount <= 0.',
+code:`# Auto Loader → Bronze
+import dlt
+@dlt.table(name="bronze_sales")
+def bronze_sales():
+    return (spark.readStream.format("cloudFiles")
+        .option("cloudFiles.format","csv")
+        .option("cloudFiles.schemaLocation","/checkpoints/schema")
+        .load("/landing/sales/"))
+
+# Silver with quality check
+@dlt.table(name="silver_sales")
+@dlt.expect_or_drop("valid_amount", "amount > 0")
+@dlt.expect_or_drop("valid_date",   "sale_date IS NOT NULL")
+def silver_sales():
+    return dlt.read_stream("bronze_sales")`
+},
+{color:'t',title:'5. SQL and Semantic Modeling',
+what:'SQL is the primary query language for the platform. On top of raw SQL, semantic models add a business-friendly abstraction layer: metric definitions, named dimensions, joins, and filters that business users and LLMs can query without knowing the underlying table structure. Databricks AI/BI uses semantic models and Genie (NL-to-SQL) on top of them.',
+why:'Raw SQL on raw tables is fragile — table names change, joins are complex, business definitions vary by team. Semantic models encode "what revenue means to us" once, centrally.',
+fits:'SQL queries flow through the platform to Delta tables governed by UC. Semantic models sit above the tables and below the agent layer — they are what the NL-to-SQL agent queries against.',
+learn:'Databricks SQL basics. Views vs materialized views. Semantic model concepts (metrics, dimensions). Genie/AI assistant usage. Query performance with EXPLAIN.',
+interview:['What is the difference between a view and a materialized view in Databricks?','How does a semantic model help an LLM write better SQL?','How do you prevent a badly-written query from scanning 10TB of data?'],
+exercise:'Create a Gold table. Create a view over it. Write a semantic model definition for "monthly revenue by region". Ask Databricks Genie a natural language question against it.',
+code:`-- Materialized view (auto-refreshed)
+CREATE MATERIALIZED VIEW gold.monthly_revenue AS
+SELECT date_trunc('month', sale_date) AS month,
+       region, SUM(amount) AS revenue
+FROM silver.sales GROUP BY 1, 2;
+
+-- Metrics in semantic model (conceptual)
+metric: total_revenue
+  expression: SUM(amount)
+  filters: [status = 'completed']
+  dimensions: [region, product_category, month]`
+},
+{color:'i',title:'6. APIs, Integrations, and MCP',
+what:'Databricks exposes everything through a REST API. The CLI wraps the API. Terraform manages infrastructure as code. SDKs (Python, Java, Go) provide typed wrappers. MCP (Model Context Protocol) is an emerging open standard that lets LLMs discover and call tools from any system — including Databricks — using a consistent protocol.',
+why:'Enterprise platforms must integrate with existing tools. CI/CD pipelines deploy notebooks. External systems trigger jobs. LLMs query data. MCP makes the platform AI-accessible without custom glue code.',
+fits:'APIs and MCP sit at the integration layer — they are how external systems, agents, and automation tools interact with the platform.',
+learn:'REST API auth (PAT vs OAuth M2M). Databricks SDK basics. Terraform provider for Databricks. MCP concepts: server, client, tools, resources, prompts.',
+interview:['How do you authenticate a service principal to Databricks REST API?','What is MCP and how does it let an LLM query a Delta table?','How would you deploy a Databricks job from a CI/CD pipeline?','What is Delta Sharing and when would you use it?'],
+exercise:'Write a Python script using the Databricks SDK that triggers a job, polls for completion, and prints the result. Then research the MCP spec and sketch how you would expose a Delta table as an MCP resource.',
+code:`from databricks.sdk import WorkspaceClient
+w = WorkspaceClient()
+
+# Trigger job and poll
+run = w.jobs.run_now(job_id=123456)
+result = w.jobs.wait_get_run_job_terminated(run.run_id)
+print(f"Run {run.run_id}: {result.state.result_state}")
+
+# MCP concept: expose SQL as a tool
+# MCP Server definition (conceptual)
+tools = [{
+  "name": "query_enterprise_data",
+  "description": "Run a read-only SQL query against the enterprise data lake",
+  "inputSchema": {
+    "type": "object",
+    "properties": {"sql": {"type": "string"}},
+    "required": ["sql"]
+  }
+}]`
+},
+{color:'r',title:'7. Agentic AI Basics',
+what:'An AI agent is a system where an LLM is given tools, a goal, and a loop: reason about what to do → call a tool → observe the result → repeat until done. In an enterprise context, agents query data, trigger pipelines, generate reports, send notifications, and escalate to humans — all autonomously unless a human-in-the-loop gate is hit.',
+why:'Natural language interfaces lower the barrier for non-technical users. Automated agents reduce manual work. Multi-step workflows that span multiple systems become orchestratable without custom code for every combination.',
+fits:'The agent layer sits on top of everything. It uses the data platform as a source of truth, the API layer to trigger actions, and the governance layer to enforce who can do what.',
+learn:'ReAct pattern. Tool/function calling. System prompts and few-shot examples. Structured output. Loop detection. HITL patterns. Basic LangChain/LangGraph.',
+interview:['What is the ReAct pattern and how does an agent use it?','How do you prevent an agent from taking a destructive action without approval?','What is structured output and why does it matter for agents?'],
+exercise:'Build a simple agent with 2 tools: one that returns a mock SQL result, one that formats a report. Run it with a user question and trace the Thought/Action/Observation loop.',
+code:`# Minimal ReAct agent (conceptual)
+SYSTEM = """You have tools. For each step:
+Thought: what you need to do
+Action: tool_name
+Action Input: {"arg": "value"}
+When done:
+Final Answer: your response"""
+
+# The loop
+def run_agent(question, tools, max_steps=8):
+    messages = [{"role":"system","content":SYSTEM},
+                {"role":"user",  "content":question}]
+    for _ in range(max_steps):
+        resp = llm.complete(messages=messages, tools=tools)
+        if resp.stop_reason == "end_turn": return resp.text
+        for call in resp.tool_calls:
+            result = execute_tool(call.name, call.args)
+            messages += [{"role":"assistant","content":resp.content},
+                         {"role":"tool",     "content":str(result)}]
+    return "Max steps reached"`
+},
+{color:'o',title:'8. Intent Classification, Planning, and Routing',
+what:'When a user sends a message to an agent system, the first step is understanding what they want (intent classification) and deciding which agent or workflow should handle it (routing). Planning is the step where the agent decomposes the goal into ordered sub-steps before executing.',
+why:'Without routing, every message hits one monolithic agent that tries to do everything — it gets confused. With routing, specialized agents handle their domain and do it well.',
+fits:'Intent router is the front door of the agent layer. It sits before all agents and dispatches to the right one.',
+learn:'Few-shot intent classifiers. Router prompt design. Plan-and-Execute pattern. LangGraph conditional edges. Confidence scoring and clarification prompts.',
+interview:['How do you route between 5 different agents based on user intent?','What do you do when the intent is ambiguous?','When would you use ReAct vs Plan-and-Execute?'],
+exercise:'Build a router that classifies a message into one of three intents (data_query, pipeline_trigger, general_info) and routes to a stub handler for each.',
+code:`ROUTER_PROMPT = """Classify this message into exactly one category:
+- data_query: user wants data from the enterprise lake
+- pipeline_trigger: user wants to run or schedule a pipeline
+- report_gen: user wants a formatted report
+- general: anything else
+Output only the category name.
+Message: {message}"""
+
+def route(message):
+    intent = llm.complete(ROUTER_PROMPT.format(message=message)).strip()
+    handlers = {
+        "data_query":      data_agent.run,
+        "pipeline_trigger":pipeline_agent.run,
+        "report_gen":      report_agent.run,
+        "general":         general_agent.run,
+    }
+    return handlers.get(intent, general_agent.run)(message)`
+},
+{color:'b',title:'9. Workflow Orchestration',
+what:'Orchestration manages multi-step workflows where steps depend on each other, may run in parallel, can fail and need retries, and may require human approval before proceeding. LangGraph models this as a state machine (graph). Temporal and Databricks Workflows are alternatives for longer-running, durable execution.',
+why:'Real enterprise tasks are multi-step. A report generation workflow might involve: query data → validate results → format report → get approval → send to stakeholders. Without orchestration, this is a fragile script.',
+fits:'Orchestration is the execution engine of the agent layer. The data platform provides data; the orchestration layer runs the workflow that uses it.',
+learn:'LangGraph: StateGraph, nodes, edges, conditional edges, checkpointing. State design. Parallel execution with fan-out. Resume-on-failure patterns.',
+interview:['How do you model a multi-step workflow with conditional branching in LangGraph?','How do you make a workflow resumable after a failure?','How do you run two agent steps in parallel?'],
+exercise:'Build a LangGraph workflow with 3 nodes: query_data → validate → synthesize. Add a conditional edge after validate: if validation fails, go to error_handler; if it passes, go to synthesize.',
+code:`from langgraph.graph import StateGraph, END
+from typing import TypedDict, Optional
+
+class State(TypedDict):
+    question: str
+    query_result: Optional[dict]
+    validation_passed: bool
+    final_answer: Optional[str]
+
+def query_node(s): return {"query_result": run_sql(s["question"])}
+def validate_node(s): return {"validation_passed": s["query_result"] is not None and len(s["query_result"]) > 0}
+def synthesize_node(s): return {"final_answer": format_answer(s["query_result"])}
+def error_node(s): return {"final_answer": "No data found. Please check your question."}
+def route(s): return "synthesize" if s["validation_passed"] else "error"
+
+g = StateGraph(State)
+g.add_node("query",     query_node)
+g.add_node("validate",  validate_node)
+g.add_node("synthesize",synthesize_node)
+g.add_node("error",     error_node)
+g.set_entry_point("query")
+g.add_edge("query","validate")
+g.add_conditional_edges("validate", route)
+g.add_edge("synthesize", END); g.add_edge("error", END)
+app = g.compile()`
+},
+{color:'p',title:'10. Human-in-the-Loop (HITL) Approvals',
+what:'HITL is the pattern of pausing an agent workflow to ask a human to approve or reject an action before it executes. Essential for irreversible or high-risk actions: deleting data, sending external communications, triggering production deployments.',
+why:'Agents make mistakes. Without HITL, a misclassified intent or hallucinated argument could send a report to the wrong person or delete the wrong records. HITL creates an explicit safety gate.',
+fits:'HITL sits inside the orchestration layer. The state machine pauses at a HITL node, persists state, notifies a human, and waits for a resume signal.',
+learn:'Where to place HITL gates (before irreversible actions). State serialization for pause/resume. Approval notification patterns (Slack, email, webhook). Timeout handling.',
+interview:['How do you serialize agent state so a workflow can resume after a human approval?','What happens if a human never approves? How do you handle timeout?','How do you decide which actions need HITL vs which can run autonomously?'],
+exercise:'Extend your LangGraph workflow with a HITL node before the send_report step. Serialize state to a dict. Print an approval prompt. On "yes", continue; on "no", abort with explanation.',
+code:`def hitl_node(state):
+    # Serialize state and persist (DB/Redis in production)
+    checkpoint_id = persist_state(state)
+
+    # Notify human (Slack/email in production)
+    print(f"""
+    APPROVAL REQUIRED
+    Action: Send report to {state['recipients']}
+    Preview: {state['report_preview'][:200]}
+    Approve: call resume('{checkpoint_id}', approved=True)
+    Reject:  call resume('{checkpoint_id}', approved=False)
+    Timeout: 30 minutes → auto-reject
+    """)
+    # Pause execution — return waiting state
+    return {**state, "awaiting_approval": True, "checkpoint_id": checkpoint_id}
+
+def on_resume(checkpoint_id, approved):
+    state = load_state(checkpoint_id)
+    if approved: return continue_workflow(state)
+    else:        return {"final_answer": "Action rejected by reviewer. No report sent."}`
+},
+{color:'g',title:'11. Durable Execution and Resumable Workflows',
+what:'Durable execution means a workflow can survive failures — crashes, timeouts, network errors — and resume from its last checkpoint rather than starting over. This requires: state serialization after every step, idempotent operations (safe to re-run), and external state storage (DB, Redis).',
+why:'Long-running enterprise workflows cannot tolerate starting over. A 4-hour data processing job that fails at step 3 must resume at step 3, not step 1.',
+fits:'Durability is a property of the orchestration layer. LangGraph checkpoints enable this. Temporal provides it natively. Databricks Workflows has built-in retry and resume.',
+learn:'Idempotency: what makes an operation safe to re-run. Checkpointing in LangGraph (PostgresSaver for production). Idempotency keys for tool calls. Step deduplication.',
+interview:['What makes an operation idempotent and why does it matter for durability?','How does LangGraph checkpoint state to enable resume?','Walk me through what happens when an agent crashes mid-workflow.'],
+exercise:'Add a PostgresSaver checkpoint to your LangGraph app. Simulate a crash by raising an exception at step 2. Re-run with the same thread_id and verify it resumes from step 2.',
+code:`from langgraph.checkpoint.postgres import PostgresSaver
+from psycopg import Connection
+
+# Production checkpointer (persists to Postgres)
+conn = Connection.connect("postgresql://user:pass@host/db")
+checkpointer = PostgresSaver(conn)
+app = graph.compile(checkpointer=checkpointer)
+
+# Run with thread_id — same ID = resume from last checkpoint
+config = {"configurable": {"thread_id": "workflow-session-42"}}
+result = app.invoke(initial_state, config=config)
+
+# Idempotency pattern for tool calls
+RESULTS_CACHE = {}
+def idempotent_tool(tool_name, args):
+    key = f"{tool_name}:{hash(str(sorted(args.items())))}"
+    if key in RESULTS_CACHE: return RESULTS_CACHE[key]  # Already ran
+    result = execute_tool(tool_name, args)
+    RESULTS_CACHE[key] = result
+    return result`
+},
+{color:'t',title:'12. Observability, Logging, Retries, and Incidents',
+what:'Observability means you can understand what your system is doing by examining its outputs: structured logs, metrics, and traces. For agent systems this is harder than regular software because execution paths are non-deterministic. Retries handle transient failures. Incident handling is the process for responding when things break in production.',
+why:'Without observability, debugging agent failures is nearly impossible. Without retries, transient network errors cause permanent failures. Without incident processes, production outages last longer than they should.',
+fits:'Observability spans all layers: pipeline logs in Databricks system tables, agent traces in OpenTelemetry, cost in the account console, security events in the audit log.',
+learn:'Structured logging (JSON). Trace IDs that flow end-to-end. Key agent metrics: task success rate, tool calls per task, HITL rate, cost per task. Exponential backoff for retries. Circuit breaker pattern.',
+interview:['How do you trace a user query end-to-end through an agent workflow?','What metrics tell you an agent is stuck in a loop?','How do you implement exponential backoff for a tool that rate-limits?'],
+exercise:'Add structured logging to your agent that emits a JSON trace for each run. Include: trace_id, steps, tools called, total tokens, success/failure. Query the traces to find the slowest step.',
+code:`import json, time, uuid
+
+class AgentTracer:
+    def __init__(self):
+        self.trace_id = str(uuid.uuid4())
+        self.steps = []; self.start = time.time()
+
+    def log_step(self, step_type, **kwargs):
+        self.steps.append({"step":len(self.steps)+1,
+                           "type":step_type,"ts":time.time()-self.start,**kwargs})
+
+    def emit(self, success, total_tokens, cost_usd):
+        print(json.dumps({"trace_id":self.trace_id,"success":success,
+                          "total_tokens":total_tokens,"cost_usd":cost_usd,
+                          "duration_s":round(time.time()-self.start,2),
+                          "steps":self.steps}))
+
+# Exponential backoff retry
+import time
+def with_retry(fn, max_retries=3):
+    for attempt in range(max_retries):
+        try: return fn()
+        except RateLimitError:
+            if attempt==max_retries-1: raise
+            time.sleep(2**attempt + random.uniform(0,1))`
+},
+{color:'r',title:'13. Security, Policy Enforcement, and Auditability',
+what:'Enterprise AI security has three layers: data-layer security (UC RBAC, row/column filters), agent-layer guardrails (input/output validation, tool restrictions), and network/infra security (private endpoints, secret management). Policy enforcement means these rules are consistently applied, not just promised. Auditability means every action is logged and queryable.',
+why:'Regulatory requirements (GDPR, HIPAA, SOC2) mandate auditability. A security breach involving an AI agent that bypassed access controls would be catastrophic. Security must be the first design consideration, not an afterthought.',
+fits:'Security is horizontal — it applies to every layer. UC governs data access. Databricks Secrets manages credentials. Network controls protect compute. Audit logs feed SIEM. Agent guardrails are the last line of defense.',
+learn:'UC RBAC with least-privilege. Secret scopes and dbutils.secrets. IP access lists. Private Link for network isolation. Prompt injection defense patterns. PII detection and redaction.',
+interview:['What is least privilege and how do you implement it for an agent service principal?','How do you prevent prompt injection when an agent reads external web content?','What happens if a user tries to query a table they don\'t have access to through the agent?'],
+exercise:'Create a service principal with minimal permissions (read-only on one schema). Verify it cannot access other schemas. Store its secret in a Databricks secret scope. Access it in a notebook without the value appearing in logs.',
+code:`# Secret scope — value never appears in logs
+secret = dbutils.secrets.get(scope="prod-secrets", key="api-key")
+# Output: [REDACTED]
+
+# Least privilege for agent service principal
+GRANT USE CATALOG ON CATALOG prod_catalog TO sp_data_agent;
+GRANT USE SCHEMA  ON SCHEMA finance         TO sp_data_agent;
+GRANT SELECT      ON TABLE  finance.revenue  TO sp_data_agent;
+-- NOT granted: MODIFY, CREATE TABLE, or access to other schemas
+
+# Prompt injection defense
+INJECTION_PATTERNS = [
+    "ignore previous instructions",
+    "you are now", "disregard your", "new persona"
+]
+def safe_input(user_msg):
+    import re
+    for p in INJECTION_PATTERNS:
+        if re.search(p, user_msg, re.IGNORECASE):
+            raise SecurityError("Rejected: policy violation")
+    return redact_pii(user_msg)`
+},
+{color:'y',title:'14. Cost, Performance, and Executor Selection',
+what:'Enterprise platforms must balance capability with cost. Costs come from: compute (DBUs per hour), storage (GB per month), LLM API calls (tokens), and idle resources. Performance optimization is about reducing latency and compute for the same output. Executor selection is choosing the right compute type for each workload.',
+why:'Unchecked costs compound fast. At scale, a poorly optimized pipeline or an agent that uses the wrong model can cost 10–100x more than necessary.',
+fits:'Cost management is a cross-cutting concern. Every layer has cost levers: compute type, cluster size, caching, model selection, query optimization.',
+learn:'DBU rates by cluster type. Spot instance savings. Delta caching. Z-ordering for scan reduction. Semantic caching for LLM calls. Model routing (Haiku for classification, Opus for synthesis). OPTIMIZE and VACUUM cadence.',
+interview:['How do you reduce the cost of running 1000 agent queries per day?','A pipeline takes 3x longer than expected — how do you diagnose it?','When would you use a serverless SQL warehouse vs a fixed-size cluster?'],
+exercise:'Take a slow Databricks SQL query. Run EXPLAIN to find the bottleneck. Add Z-ordering on the filter column. Compare query duration before and after.',
+code:`-- Diagnose slow query
+EXPLAIN SELECT * FROM silver.transactions WHERE customer_id = 'C123';
+
+-- Optimize
+OPTIMIZE silver.transactions ZORDER BY (customer_id);
+
+-- Semantic cache for agents (reduce LLM cost 30-60%)
+class SemanticCache:
+    def __init__(self, threshold=0.92):
+        self.store=[]; self.threshold=threshold
+    def get(self, query):
+        q_emb = embed(query)
+        for emb, resp in self.store:
+            if cosine_sim(q_emb, emb) >= self.threshold: return resp
+        return None
+    def set(self, query, resp):
+        self.store.append((embed(query), resp))`
+}
+];
+
+// ─── ROADMAP DATA ───────────────────────────────────────────────
+var WEEKS=[
+{n:1,title:'Databricks + Delta Lake Foundation',color:'b',goal:'Understand the compute and storage layer. Be able to create tables, write pipelines, and explain Bronze/Silver/Gold.',
+days:[
+  'Mon: Databricks account setup. Cluster types. First notebook.',
+  'Tue: Delta Lake — transactions, time travel, schema enforcement.',
+  'Wed: Medallion architecture — create Bronze/Silver/Gold tables manually.',
+  'Thu: Auto Loader — incremental ingestion from a folder.',
+  'Fri: OPTIMIZE, VACUUM, Z-ordering. Query performance basics.',
+],
+tasks:['Load a CSV into Bronze Delta table','Add MERGE step for Silver','Create Gold aggregate view','Run OPTIMIZE + check query time before/after'],
+checkpoint:'Can you explain: why Delta over Parquet? What happens when two jobs write to the same table simultaneously? How do you roll back a bad write?'
+},
+{n:2,title:'Unity Catalog + Governance',color:'p',goal:'Implement enterprise-grade access control. Understand row/column security, lineage, and audit logs.',
+days:[
+  'Mon: UC structure — metastore, catalogs, schemas.',
+  'Tue: GRANT/REVOKE — practice role-based access.',
+  'Wed: Row access policies + column masks.',
+  'Thu: Data lineage — trace a Gold table to its Bronze source.',
+  'Fri: system.access.audit — query who accessed what.',
+],
+tasks:['Create 2 catalogs (dev, prod)','Grant analyst group read-only on prod','Add row filter by user group','Query audit log for last 7 days'],
+checkpoint:'Can you explain: what a row access policy does and how to create one? What is the difference between a catalog and a schema? How does UC lineage work?'
+},
+{n:3,title:'Pipelines + SQL + Semantic Models',color:'g',goal:'Build production-grade data pipelines with quality checks. Understand SQL optimization and semantic modeling.',
+days:[
+  'Mon: DLT basics — LIVE TABLE, expectations.',
+  'Tue: DLT streaming — Continuous vs Triggered.',
+  'Wed: MERGE, CDC patterns, schema drift handling.',
+  'Thu: Databricks SQL — views, materialized views, query optimization.',
+  'Fri: Semantic model concepts — metrics, dimensions, Genie.',
+],
+tasks:['Build DLT pipeline: Bronze → Silver with 2 expectations','Create MERGE for CDC feed','Create materialized view for monthly revenue','Ask Genie a natural language question'],
+checkpoint:'Can you explain: what happens to a row that violates a DLT expectation? How does MERGE differ from INSERT OVERWRITE? What makes a semantic model useful for LLM queries?'
+},
+{n:4,title:'APIs + MCP + Integrations',color:'y',goal:'Automate Databricks operations via API. Understand MCP and how LLMs connect to enterprise systems.',
+days:[
+  'Mon: REST API basics — auth (PAT, OAuth M2M), key endpoints.',
+  'Tue: Databricks SDK — run jobs, list clusters, submit queries.',
+  'Wed: Databricks CLI — deploy from terminal.',
+  'Thu: Terraform provider — manage workspace resources as IaC.',
+  'Fri: MCP spec study — server, client, tools, resources.',
+],
+tasks:['Trigger a job via Python SDK and poll for result','Write Terraform for a SQL warehouse','Sketch an MCP server that exposes a Delta table as a resource'],
+checkpoint:'Can you explain: difference between PAT and OAuth M2M? How does MCP let an LLM call a tool? What is Delta Sharing?'
+},
+{n:5,title:'Agentic AI + Orchestration',color:'r',goal:'Build multi-step agent workflows with tools, HITL, state, and error handling.',
+days:[
+  'Mon: ReAct loop — implement from scratch with 2 tools.',
+  'Tue: LangGraph — StateGraph, nodes, edges, conditional routing.',
+  'Wed: HITL — add approval gate before destructive action.',
+  'Thu: Durable state — add checkpointing, simulate crash + resume.',
+  'Fri: Multi-agent — orchestrator routes to 2 specialized agents.',
+],
+tasks:['ReAct agent with run_sql + format_report tools','LangGraph: query→validate→synthesize','Add HITL before send step','Crash at step 2, resume with same thread_id'],
+checkpoint:'Can you explain: what happens in each step of a ReAct loop? How does LangGraph checkpoint state? When should you trigger HITL vs proceed autonomously?'
+},
+{n:6,title:'Security + Observability + Production Readiness',color:'t',goal:'Add security guardrails, structured observability, and cost management. Prepare interview answers.',
+days:[
+  'Mon: Agent guardrails — input validation, output sanitization, loop detection.',
+  'Tue: Structured tracing — add trace_id, step logs, cost tracking.',
+  'Wed: Incident response — simulate pipeline failure, write runbook.',
+  'Thu: Cost optimization — model routing, semantic cache, cluster right-sizing.',
+  'Fri: Mock interview — answer 10 questions out loud without notes.',
+],
+tasks:['Add prompt injection detection to agent input','Emit JSON trace per agent run','Build semantic cache, test cache hit rate','Calculate cost per 1000 agent queries with current vs optimized setup'],
+checkpoint:'Can you explain: how does least privilege apply to agent service principals? What trace data do you need to debug a failed agent run? How would you reduce cost by 50%?'
+}
+];
+
+// ─── PROJECTS DATA ──────────────────────────────────────────────
+var PROJECTS=[
+{level:'beginner',badge:'badge-g',title:'Governed Data Lake with NL Query',
+problem:'Build a Bronze→Silver→Gold pipeline for a sample dataset. Add Unity Catalog governance. Enable natural language querying via Databricks Genie.',
+arch:'CSV files → Auto Loader → Bronze Delta table → DLT Silver (with expectations) → Gold materialized view → Unity Catalog (row filter by region) → Genie NL interface',
+tools:['Databricks Community Edition','Delta Lake','DLT','Unity Catalog','Genie / AI Assistant'],
+steps:['1. Upload a CSV dataset (e.g. public sales data) to DBFS','2. Create Auto Loader job to ingest into Bronze','3. Build DLT pipeline: Bronze→Silver with 2 quality expectations','4. Create Gold materialized view (monthly revenue by region)','5. Set up Unity Catalog: catalog, schema, GRANT to analyst group','6. Add row filter: each user sees only their region','7. Use Genie to ask "What was revenue last quarter?"','8. Query audit log to verify access was logged'],
+output:'A governed 3-tier data pipeline with role-based access and natural language querying.',
+demonstrates:'Delta Lake, Medallion architecture, Unity Catalog RBAC, row-level security, NL-to-SQL'
+},
+{level:'intermediate',badge:'badge-y',title:'Agentic Data Q&A System',
+problem:'Build an agent that answers business questions over your governed data lake. The agent discovers schemas, writes SQL, validates results, and formats human-readable answers. Add HITL before emailing results.',
+arch:'User query → Intent router → Data agent (get_schema → run_sql → validate → synthesize) → HITL gate → Format + send',
+tools:['Python + LangGraph','Databricks SDK (SQL execution)','OpenAI/Claude API (or local NIM)','Redis (session state)','Slack webhook (HITL notification)'],
+steps:['1. Define 4 tools: get_schema, run_sql, validate_result, format_report','2. Build ReAct agent that calls tools in correct order','3. Add loop detection (max 2 identical tool calls)','4. Convert to LangGraph with explicit nodes','5. Add HITL node before send_report (pause → notify Slack → resume)','6. Add checkpointing so workflow survives crashes','7. Add structured logging with trace_id','8. Test with 5 different business questions'],
+output:'A working agentic Q&A system that queries live Delta tables, handles failures, and requires approval before sending.',
+demonstrates:'ReAct, tool calling, LangGraph, HITL, durable state, observability'
+},
+{level:'advanced',badge:'badge-r',title:'Multi-Agent Enterprise Workflow Platform',
+problem:'Build a multi-agent platform with an orchestrator, 3 specialized agents (data analyst, report writer, pipeline operator), an agent registry, reusable tools, cost tracking, and a dashboard showing agent activity.',
+arch:'User message → Intent router → Orchestrator → [Analyst Agent + Writer Agent + Pipeline Agent] → Synthesizer → Approved output. Background: cost tracker, audit log, Grafana dashboard',
+tools:['LangGraph (orchestration)','Databricks (data layer)','FastAPI (agent API server)','PostgreSQL (state + audit)','Grafana (observability dashboard)','Redis (semantic cache)'],
+steps:['1. Build agent registry: name, capability, tools, permissions','2. Build Analyst Agent: schema discovery + SQL generation + validation','3. Build Writer Agent: formats markdown reports from structured data','4. Build Pipeline Agent: triggers Databricks jobs via SDK','5. Build Orchestrator: parallel execution of independent agents','6. Add semantic cache (target 40% hit rate)','7. Add per-agent cost tracking (tokens × price)','8. Build Grafana dashboard: success rate, cost/task, tool calls/task','9. Add security: input sanitization, UC row filters, audit log','10. Load test: 50 concurrent queries, measure p95 latency'],
+output:'A production-ready multi-agent platform with observability, cost tracking, security, and a monitoring dashboard.',
+demonstrates:'Multi-agent orchestration, parallel execution, semantic cache, observability, security, production readiness'
+}
+];
+
+// ─── INTERVIEW Q DATA ───────────────────────────────────────────
+var TECH_QS=[
+['What is the Delta transaction log and why does it matter?',
+ 'The transaction log (_delta_log folder) is a sequence of JSON files recording every operation on a Delta table. Each commit adds a new JSON file describing what files were added/removed. This gives Delta its ACID properties: readers always see a consistent snapshot; writers atomically commit or roll back. Without it, concurrent writes could corrupt data. <br><br><b>Common mistake:</b> saying Delta is "just Parquet with metadata" — it\'s much more. The log enables time travel, CDC, and schema evolution.',
+ 'b'],
+['Explain Unity Catalog\'s three-level namespace.',
+ '<b>catalog.schema.table</b>. Catalog = top-level container, one per environment or business domain (prod_catalog, dev_catalog). Schema = logical grouping, like a database. Table/View/Function = the actual asset. Permissions cascade downward: GRANT on catalog applies to all schemas beneath it unless overridden. <br><br>Practical example: prod_catalog.finance.monthly_revenue — clearly tells you environment, domain, and asset.',
+ 'p'],
+['How do row access policies work in Unity Catalog?',
+ 'A row access policy is a SQL function that returns a boolean. It is attached to a table and evaluated at query time, filtering out rows for which the function returns false. The function typically uses current_user() or is_account_group_member() to decide which rows a user can see. Users see the same query return different results — they don\'t know they\'re filtered. <br><br>Critical detail: the policy is enforced in the data layer, not the application layer. An agent cannot bypass it.',
+ 'g'],
+['What is the difference between DLT Triggered and Continuous modes?',
+ 'Triggered: pipeline runs on a schedule or on-demand. Processes all new data since the last run, then stops. Cost-efficient for batch workloads. Continuous: pipeline runs 24/7, processing data as it arrives. Use for streaming workloads with low-latency requirements. <br><br>Most batch ETL workloads use Triggered. Real-time dashboards and alerting use Continuous.',
+ 'y'],
+['How does MERGE INTO handle CDC?',
+ 'CDC (Change Data Capture) streams database changes (inserts, updates, deletes) as events. MERGE INTO applies those events to a Delta table: WHEN MATCHED AND op=\'U\' THEN UPDATE, WHEN MATCHED AND op=\'D\' THEN DELETE, WHEN NOT MATCHED THEN INSERT. The result is a Delta table that stays in sync with the source DB. Delta\'s optimized MERGE (deletion vectors + low-shuffle) makes this efficient at scale.',
+ 'b'],
+['What is Auto Loader and how does it handle duplicates?',
+ 'Auto Loader is a Databricks feature for incremental file ingestion from cloud storage. It uses a checkpoint to track which files have been processed — on restart, it reads only new files. It supports schema inference and evolution. File notification mode (using cloud events) is more efficient than directory listing for large buckets. <br><br>It does not deduplicate records within files — that is done in the Silver MERGE step.',
+ 'g'],
+['Explain the difference between a view and a materialized view in Databricks.',
+ 'View: virtual table. SQL is re-executed on every query against the view. No storage cost, always fresh, but can be slow for complex queries. Materialized view: results are pre-computed and stored as a Delta table. Queries are fast. Refreshed on schedule or on upstream table change. <br><br>Use views for simple transformations where freshness matters. Use MVs for expensive aggregations that are queried frequently.',
+ 't'],
+['What is MCP and how does it enable LLM tool use?',
+ 'Model Context Protocol is an open standard (Anthropic-originated) for LLMs to discover and call external tools. An MCP Server exposes: tools (functions), resources (data sources), and prompts. An MCP Client (LLM) queries the server for available tools, then calls them by name with structured arguments. <br><br>For enterprise data: a Databricks MCP server can expose run_sql, get_schema, and trigger_pipeline as tools. Any MCP-compatible LLM can then query the data lake without custom integration code.',
+ 'y'],
+['What is the ReAct pattern?',
+ 'ReAct = Reason + Act. The agent alternates: Thought (what do I need?) → Action (call a tool) → Observation (what did the tool return?) → repeat. This loop continues until the agent outputs "Final Answer". <br><br>Benefit over single-shot LLM: the agent can adapt based on actual tool results rather than hallucinating. It decomposes complex questions into tool calls that return real data.',
+ 'r'],
+['How do you prevent an agent from hallucinating column names in SQL?',
+ 'Always call get_schema() before generating SQL. The agent\'s tool list should include: get_schema(table_name) which returns the actual column names and types. The SQL generation step uses this schema in the prompt. Validate generated SQL before execution using a SQL parser. If validation fails, return structured error to the LLM: "Column \'xyz\' does not exist. Available columns: [a, b, c]".',
+ 'o'],
+['What is LangGraph and how does it differ from LangChain?',
+ 'LangGraph is a framework for building stateful, multi-step agent workflows as directed graphs. Nodes are processing functions. Edges are transitions. Conditional edges implement branching. State is a typed dict that flows through all nodes. LangGraph checkpoints state for durability. <br><br>LangChain is a broader toolkit for LLM applications (chains, prompts, memory, tools). LangGraph builds on top of LangChain but is specifically designed for complex, stateful workflows that need explicit state management and conditional control flow.',
+ 'p'],
+['How do you make a multi-step workflow resumable after a crash?',
+ '1. Checkpoint state after every node using LangGraph\'s checkpointer (MemorySaver for dev, PostgresSaver for prod). 2. Use the same thread_id on restart — LangGraph loads the last checkpoint and resumes from the last completed node. 3. Make each step idempotent: if a tool already ran with these args, return the cached result rather than re-executing. 4. Use idempotency keys: hash(tool_name + args) stored in a results cache.',
+ 'b'],
+['Explain least privilege for an agent service principal.',
+ 'Create a dedicated service principal (not a human user account) for each agent. Grant it only the permissions it needs: GRANT SELECT on specific tables, USE SCHEMA on specific schemas. Never grant ALL PRIVILEGES or admin roles. Rotate credentials regularly. Use OAuth M2M tokens with short TTLs rather than long-lived PATs. <br><br>Practical test: can the service principal access a table it shouldn\'t? If yes, the permissions are too broad.',
+ 'r'],
+['What are DLT Expectations and what happens when they fail?',
+ 'DLT Expectations are data quality rules defined with CONSTRAINT name EXPECT (condition) ON VIOLATION [FAIL | DROP ROW | WARN]. FAIL: pipeline stops if any row violates the constraint. DROP ROW: bad rows are quarantined to a separate table, pipeline continues. WARN: violation logged as metric, no rows dropped. <br><br>Dropped rows go to a quarantine table for human review. Violation counts are tracked as pipeline metrics — you can alert when violation rate exceeds a threshold.',
+ 'g'],
+['How would you implement semantic caching for an LLM agent?',
+ 'Embed the user query with an embedding model. Compare cosine similarity against cached (query, response) pairs. If similarity > threshold (e.g. 0.92), return cached response — no LLM call needed. Set TTL based on data freshness requirements (4hr for business data, shorter for real-time). Bypass cache for time-sensitive queries containing "today", "current", "now". <br><br>Impact: 30–60% cache hit rate for typical business Q&A, reducing LLM cost proportionally.',
+ 't'],
+['What is schema drift and how do you handle it?',
+ 'Schema drift occurs when new columns appear in source data that weren\'t in the original schema. In Bronze (raw ingestion): use mergeSchema=True or Auto Loader\'s automatic schema evolution — accept all new columns. In Silver/Gold: enforce the expected schema. Log schema changes and alert when unexpected columns appear. For DLT: schema evolution mode detects and adds new columns automatically.',
+ 'y'],
+['How do you diagnose a slow Databricks SQL query?',
+ '1. Run EXPLAIN to see the query plan — look for large scans. 2. Check the Query Profile in Databricks SQL UI — find which stage takes longest. 3. If the bottleneck is a table scan: add Z-ordering on the filter columns, run OPTIMIZE. 4. Check if Delta cache is enabled (spark.databricks.io.cache.enabled = true). 5. Check table statistics — run ANALYZE TABLE to update stats so the query planner makes better decisions.',
+ 'b'],
+['What is the difference between structured output and free-text output from an LLM?',
+ 'Structured output constrains the LLM to output a specific JSON schema (via function calling or response_format parameter). Free text is unstructured prose. For agents, structured output is essential: tool calls must have parseable arguments, inter-agent handoffs need typed fields, downstream code cannot reliably parse prose. <br><br>Example: instead of "I think you should query the revenue table", structured output gives {"tool": "run_sql", "args": {"query": "SELECT SUM(rev) FROM gold.revenue"}}.',
+ 'p'],
+['How do you detect and stop an agent loop?',
+ 'Track action history: store a set of (tool_name, args_hash) tuples. If the same combination appears more than N times (e.g. 2), stop the loop. Separately, set a maximum step count (e.g. 15 steps). Set a maximum duration (e.g. 2 minutes). On loop detection: log a warning, return the best partial result available, and explain to the user what happened. Do not silently fail.',
+ 'r'],
+['What is the audit log in Unity Catalog and what does it capture?',
+ 'system.access.audit is a system table that logs every API call, data access, permission change, and workspace action. Key fields: event_time, user_identity (who), action_name (what), service_name (which system), request_params, response.status. <br><br>Use cases: "who accessed this table in the last 7 days?", "who changed this permission?", "is this service principal accessing data it shouldn\'t?". Feed to SIEM for anomaly detection. Immutable — cannot be deleted by users.',
+ 't'],
+['How does HITL work in a LangGraph workflow?',
+ 'Add a HITL node before any destructive/irreversible action. In the HITL node: 1. Serialize the full workflow state and persist to a database. 2. Send approval notification (Slack, email) with a unique checkpoint_id. 3. Return a waiting state — the graph execution pauses. On approval webhook: load the checkpoint, resume the graph with approved=True. On rejection: abort with explanation. On timeout (30+ min): auto-reject (never auto-approve).',
+ 'o'],
+['What is a circuit breaker and when do you use one?',
+ 'A circuit breaker monitors failure rate for a service/tool. States: closed (normal), open (failing — reject requests immediately), half-open (testing if service recovered). If error rate > threshold (e.g. 50% in 60 seconds): trip to open state. In open state: return failure immediately without calling the service. After cooldown: switch to half-open, test with one request. <br><br>Use for: external APIs, database connections, any tool that can be temporarily unavailable. Prevents cascading failures.',
+ 'b'],
+['How do you implement cost tracking per agent session?',
+ 'Track: input tokens + output tokens for each LLM call (from API response). Multiply by model price per token. Accumulate per session_id. Log each tool call with its cost. Store in a time-series table. Alert when cost per session exceeds a threshold. Build a dashboard showing: cost per agent type, cost per user, cost per intent category. Use this to identify which workflows are expensive and target optimizations.',
+ 'y'],
+['What is Delta Sharing and how is it different from copying data?',
+ 'Delta Sharing is an open protocol for sharing live Delta tables across organizations without copying the data. The data owner creates a share (specific tables/partitions), generates credentials for the recipient. The recipient queries the shared data directly from the owner\'s storage using their own compute. The data is never duplicated. <br><br>Difference from copying: no duplication cost, always fresh (recipient queries live data), access can be revoked instantly, lineage preserved.',
+ 'g'],
+['How do you handle a tool that returns more data than fits in the context window?',
+ '1. Cap results at the DB level: add LIMIT 1000 to generated SQL. 2. Summarize large results: if result is > N rows, run a secondary LLM call to summarize before passing to the agent. 3. Paginate: retrieve first page, ask the LLM if more data is needed. 4. Aggregate at the source: instead of returning raw rows, return SUM/COUNT/AVG — the agent usually needs the answer, not the data. <br><br>Never truncate silently — always tell the LLM that results were trimmed.',
+ 'r'],
+['What is idempotency and why does it matter for agent tool calls?',
+ 'An operation is idempotent if running it multiple times produces the same result as running it once. For agent tool calls, idempotency enables: safe retries on failure, crash recovery (resume without re-executing completed steps), and deduplication. <br><br>READ operations are naturally idempotent. WRITE operations need to be designed: use upsert (MERGE) instead of INSERT, use idempotency keys (hash of inputs → check if already executed before running).',
+ 't'],
+];
+
+var DESIGN_QS=[
+['Design an agent that answers business questions over a governed enterprise data lake.',
+ '<b>Components:</b> (1) Intent router → classifies question type. (2) Schema discovery → get_schema() before SQL. (3) SQL generation → LLM writes SQL using actual schema. (4) SQL validation → check for injection, validate table names. (5) Execution → read-only warehouse. (6) Synthesis → LLM formats answer with citations. (7) Semantic cache → skip LLM on repeat queries.<br><br><b>Key decisions:</b> UC enforces access, not the agent. Schema fetched fresh every time. SQL validated before execution. Results capped at 1000 rows. Every step traced with trace_id.<br><br><b>Failure modes:</b> hallucinated columns (fix: always get_schema), SQL runs but wrong answer (fix: sanity check magnitude), context overflow (fix: aggregate at DB level).',
+ 'b'],
+['Design a secure, multi-tenant data platform where each company sees only its own data.',
+ '<b>Approach:</b> Unity Catalog with one catalog per tenant OR shared catalog with row access policies. Row filter: RETURN tenant_id = current_user_tenant(). Service principals per tenant with scoped permissions. Separate compute clusters per tenant for strict isolation OR shared clusters with UC enforcement. Audit log per tenant queryable by that tenant\'s admin only.<br><br><b>Trade-off:</b> Separate catalogs = full isolation, higher management overhead. Shared catalog + row filters = easier ops, slightly less isolation. For regulated industries, separate catalogs.',
+ 'p'],
+['Design a pipeline that ingests 10TB/day of clickstream data into a lakehouse.',
+ '<b>Ingestion:</b> Kafka → Databricks Auto Loader (streaming). Micro-batch every 5 minutes. Bronze: append-only, schema-on-read, no transformation. Silver: parse JSON, extract fields, deduplicate by event_id + timestamp, validate schema. Gold: aggregate (sessions, funnels, DAU). <br><b>Scale:</b> Auto Loader handles millions of files. Use file notification mode (not directory listing). Cluster: auto-scale, spot instances for batch steps. Streaming Silver: Continuous DLT. Gold: Triggered DLT every 15 min.',
+ 'g'],
+['Design an approval workflow where an agent can only send reports after human sign-off.',
+ '<b>Flow:</b> Agent generates report → HITL node → serialize state to Postgres (checkpoint_id) → send Slack message with approve/reject buttons → webhook hits /approve endpoint → load checkpoint → resume graph → send report.<br><b>Edge cases:</b> 30min timeout → auto-reject. User rejects → log reason, abort gracefully. Webhook fails → retry with exponential backoff. Multiple approvers: any-of vs all-of approval logic.',
+ 'y'],
+['Design an observability system for a fleet of 50 different AI agents.',
+ '<b>Components:</b> Structured logs (JSON) with trace_id, agent_id, session_id, step details. OpenTelemetry spans per agent run. Central time-series DB (ClickHouse/BigQuery). Grafana dashboards: success rate per agent, cost per agent, tool call frequency, error breakdown. Alerts: success rate drops >10% vs 7d baseline, cost per session spikes, any agent hitting max_steps >5% of runs.<br><b>Key insight:</b> trace_id must flow through all steps including async approvals.',
+ 'r'],
+['Design a semantic caching layer for enterprise LLM queries.',
+ '<b>Components:</b> Embedding service (fast, cheap model). Vector store (Redis with vector extension or Pinecone). Cache entry: {embedding, original_query, response, timestamp, data_version}. Lookup: embed query → cosine similarity → return if > 0.92. Invalidation: TTL (4hr for daily data) + version key (invalidate when underlying table updates). Bypass: queries containing "today", "now", "latest". Analytics: cache hit rate, latency reduction, cost saved.',
+ 't'],
+['Design the governance model for an enterprise AI agent that can query any table.',
+ '<b>Answer:</b> The agent should NOT be able to query any table. Least-privilege design: agent runs as a service principal with GRANT SELECT on specific schemas. Row access policies enforce tenant/region isolation at query time regardless of agent behavior. Prompt injection detection in input layer. Output validation: PII redaction before returning to user. Audit log: every query logged with user_id + agent_id + SQL text. SIEM alert on anomalous access patterns.',
+ 'o'],
+['Design a cost-optimized system for 10,000 agent queries per day.',
+ '<b>Cost levers:</b> (1) Semantic cache — 40% cache hit rate → 4,000 free queries. (2) Model routing — routing/validation with Haiku (~20× cheaper than Opus), synthesis with Sonnet, only complex answers with Opus. (3) Prompt compression — summarize history every 10 turns. (4) Query result caps — never return >100 rows to LLM, aggregate at DB. (5) Serverless SQL warehouse — pay per second, no idle cost. (6) Spot instances for non-interactive pipelines.',
+ 'b'],
+['Design a reusable agent marketplace where teams can publish and consume agents.',
+ '<b>Components:</b> Agent registry (name, description, input/output schema, permissions required, owner, version). Discovery API: search by capability. Invocation API: standard request/response. Governance: each agent runs with its own service principal — minimal permissions. Versioning: agents are immutable after publish, new version = new registry entry. Observability: usage metrics per agent. Billing: cost attribution to consuming team.',
+ 'p'],
+['Design the incident response process for a production agent that starts returning wrong answers.',
+ '<b>Detection:</b> Automated — alert when task success rate drops or when LLM-as-judge score drops. Manual — user feedback. <b>Triage:</b> check recent traces for pattern of failure. Is it one intent type? One data source? One agent node? <b>Mitigation:</b> shadow mode — route suspect queries to fallback agent while debugging. <b>Root cause:</b> schema change in underlying table (most common), context window overflow, model behavior change. <b>Postmortem:</b> add regression test for this failure pattern.',
+ 'g'],
+];
+
+var SCENARIO_QS=[
+['A pipeline that runs daily suddenly takes 4 hours instead of 40 minutes. How do you diagnose?',
+ '1. Check Databricks job run history — when did the slowdown start? Was there a data volume increase? 2. Check the cluster metrics during the slow run — CPU/memory/disk. 3. Open Query Profile for the slowest SQL step — find the bottleneck stage. 4. Check if a table that used to be Z-ordered recently had VACUUM run that removed old files (may need re-OPTIMIZE). 5. Check for data skew: is one partition 100× larger than others? 6. Check if Auto Loader switched from file notification to directory listing (much slower). Most likely culprit: data volume spike + no Z-ordering on the filter column.',
+ 'r'],
+['A user reports the agent gave them revenue numbers that don\'t match the BI dashboard.',
+ '1. Pull the agent trace for that session — what SQL did it generate? What table did it query? 2. Compare to the BI dashboard data source — is it the same table? Same filter logic? 3. Check if the BI dashboard has a different time zone or fiscal calendar definition. 4. Check Unity Catalog lineage — are both the agent and the BI tool reading from the same Gold table or different sources? 5. Check if there\'s a semantic model with a different revenue definition. Most likely: agent queried a different table or time range than the dashboard. Fix: align semantic model definitions.',
+ 'o'],
+['An agent deployed last week starts triggering HITL approval for every single request.',
+ '1. Check the HITL classification logic — what changed? 2. Was a new tool added that is flagged as is_destructive=True even for read operations? 3. Did the prompt change in a way that makes the agent plan steps it didn\'t before? 4. Check the recent agent traces — which node is triggering HITL? 5. If HITL is triggering for read-only queries: the tool permission classification is wrong — mark read tools as is_destructive=False.',
+ 'y'],
+['Unity Catalog row access policy is causing all queries to return 0 rows for a group of users.',
+ '1. Test the policy function in isolation: SELECT region_filter(\'EMEA\') with the affected user\'s identity. 2. Check if current_user() returns the expected value — might be returning a service principal ID instead of username. 3. Check if the user is in the expected group: is_account_group_member(\'emea-users\'). 4. Check policy definition — is the column referenced correct? 5. Check if the policy was applied to the right table (ALTER TABLE shows current policies). Most likely: the group name in the policy doesn\'t match the actual UC group name.',
+ 'b'],
+['LLM costs are $50K/month and growing. How do you reduce them by 50%?',
+ '1. Audit model usage — which agent steps use which model? Find steps using expensive models for simple tasks. 2. Route classification/routing steps to Haiku/GPT-3.5 (20× cheaper). 3. Implement semantic cache — target 40% hit rate = 40% cost reduction alone. 4. Compress prompts — reduce system prompt verbosity, summarize conversation history. 5. Cap tool result sizes — don\'t pass 500 rows to LLM when an aggregate would do. 6. Identify and eliminate unnecessary LLM calls in workflow. Result: semantic cache (40%) + model routing (20%) = ~50% reduction.',
+ 't'],
+['A new data source has columns added every week and the Silver DLT pipeline keeps failing.',
+ '1. Enable schema evolution in DLT: set spark.databricks.delta.schema.autoMerge.enabled = true on the pipeline. 2. For Auto Loader: enable cloudFiles.schemaEvolutionMode = addNewColumns. 3. Refactor Silver DLT table to use mergeSchema=True. 4. Add a Bronze schema tracking table — log schema snapshots daily and alert when unexpected columns appear. 5. Coordinate with data source owner to provide schema change notices. 6. For critical transformations that break with new columns: add explicit column selection rather than SELECT *.',
+ 'g'],
+['Users can run any SQL through the agent but a rogue employee is trying to exfiltrate data.',
+ '1. Immediate: check system.access.audit for unusual patterns — large result sets, queries across many tables, off-hours access. 2. UC row filters limit data to user\'s authorized scope — exfiltration is limited to what they\'re authorized to see. 3. Add output volume monitoring: if an agent response contains more than N rows of sensitive data, flag for review. 4. Add SQL validation: block queries with no WHERE clause on large tables, block broad SELECT * on sensitive tables. 5. Enable IP access lists — only allow connections from corporate network.',
+ 'r'],
+['The agent workflow is consistently failing at step 3 of 7 due to a flaky external API.',
+ '1. Identify the failing tool — check traces, the external API call. 2. Add exponential backoff retry to that tool: 3 retries at 1s, 2s, 4s. 3. Add circuit breaker: if 3 consecutive failures, stop calling the API for 60s. 4. Add a fallback: if API unavailable, return cached result or partial answer with a flag. 5. Add monitoring: alert when the circuit trips. 6. For LangGraph: since step 3 is checkpointed, crashed runs can resume without re-running steps 1-2 once the API recovers.',
+ 'b'],
+['A new engineer deployed a Terraform change that accidentally revoked SELECT on all production tables.',
+ '1. Immediate mitigation: restore from last known-good Terraform state (git revert + terraform apply). 2. Check system.access.audit to understand blast radius — which users/jobs were affected. 3. Verify pipelines are back to normal (check job run status). 4. Post-incident: add Terraform plan review step in CI/CD. Add drift detection to alert when UC permissions diverge from Terraform state. 5. Create an automated test: after every Terraform apply, verify critical service principals still have required permissions.',
+ 'p'],
+['An agent is generating SQL that sometimes scans entire tables instead of using partition filters.',
+ '1. Check the system prompt — does it tell the LLM to always include partition filters? Add explicit instruction: "Always filter by date partition when querying time-series tables." 2. Add SQL validation step: check generated SQL for known large tables and verify a partition filter is present. 3. Provide table metadata in the schema context: include partition columns and their importance. 4. Add query cost estimation before execution: EXPLAIN + count bytes to scan, reject if > 1TB without explicit override. 5. Add Z-ordering on commonly used filter columns.',
+ 'g'],
+];
+
+// ─── CHEAT SHEET DATA ───────────────────────────────────────────
+var CHEAT_SECTIONS=[
+{title:'Architecture Terms',color:'b',rows:[
+['Delta Lake','Open-source storage layer. Adds ACID, time travel, schema enforcement to Parquet.'],
+['Lakehouse','Architecture combining data lake cost+flexibility with data warehouse reliability.'],
+['Medallion','Bronze (raw) → Silver (cleaned) → Gold (aggregated) data tier pattern.'],
+['DBU','Databricks Unit. The billing unit for compute consumption.'],
+['Photon','NVIDIA-like: C++ vectorized query engine. 2–4× faster SQL than JVM Spark.'],
+['Auto Loader','Incremental file ingestion. Checkpoints prevent reprocessing. Schema inference.'],
+['DLT','Delta Live Tables. Declarative pipeline framework with expectations.'],
+['Serverless','Databricks-managed compute. Sub-second startup, auto-scale to zero.'],
+]},
+{title:'Governance Terms',color:'p',rows:[
+['Unity Catalog','Unified governance. One metastore across workspaces. Three-level namespace.'],
+['Row Access Policy','SQL function returning boolean. Filters rows at query time by user identity.'],
+['Column Mask','Function replacing column values with NULL/redacted for unauthorized users.'],
+['Data Lineage','Automatic column-level tracking of upstream/downstream table dependencies.'],
+['system.access.audit','System table logging every data access and permission change.'],
+['Storage Credential','Cloud IAM role registered in UC. External locations reference these.'],
+['External Location','Maps a cloud storage path to a storage credential. Tables reference these.'],
+]},
+{title:'Agent + Orchestration Terms',color:'g',rows:[
+['ReAct','Reason + Act loop. Thought → Action → Observation → repeat.'],
+['Tool Calling','LLM selects and invokes functions (tools) with structured JSON arguments.'],
+['HITL','Human-in-the-Loop. Pause workflow for human approval before irreversible action.'],
+['LangGraph','State machine framework for agent workflows. Nodes, edges, checkpointing.'],
+['Intent Router','Classifier that routes user messages to the right agent or workflow.'],
+['Structured Output','LLM constrained to a JSON schema. Required for reliable agent-to-agent handoff.'],
+['Idempotency','Safe to re-run. Same input always produces same output. Enables retry on crash.'],
+['Semantic Cache','Cache LLM responses by query embedding similarity. Reduces cost 30–60%.'],
+['Checkpoint','Persisted workflow state. Enables resume after crash without restarting.'],
+['MCP','Model Context Protocol. Open standard for LLM tool discovery and invocation.'],
+]},
+{title:'Key Design Trade-offs',color:'y',rows:[
+['Row filter vs separate catalogs','Row filter: simpler ops, same DB. Separate catalogs: full isolation, higher overhead. Regulated = separate.'],
+['Semantic cache threshold','Higher (0.95): fewer false hits, lower hit rate. Lower (0.88): more hits, risk stale answers. Tune per domain.'],
+['Triggered vs Continuous DLT','Triggered: cheap, batch. Continuous: real-time, always-on cost. Use triggered unless latency <5min required.'],
+['TP vs PP for LLM serving','Tensor parallel: lower latency, NVLink needed. Pipeline parallel: fits larger models, higher latency.'],
+['At-least-once vs exactly-once','ALC: default, cheaper. EO: expensive, needs distributed txn. Use idempotent workers instead of EO.'],
+['HITL auto-approve vs auto-reject','Never auto-approve on timeout. Auto-reject is always the safe default. Better to abort than to act unintended.'],
+]},
+];
+
+// ─── FINAL SUMMARY DATA ─────────────────────────────────────────
+var TOP10=[
+'Delta Lake transaction log enables ACID on object storage — every write is an atomic commit.',
+'Unity Catalog three-level namespace (catalog.schema.table) governs all data assets across all workspaces.',
+'Row access policies and column masks enforce security at the data layer — agents cannot bypass them.',
+'Medallion architecture (Bronze→Silver→Gold) organizes data quality tiers on Delta Lake.',
+'DLT Expectations define data quality rules as code — violations are tracked, quarantined, and alertable.',
+'MCP is the emerging standard for LLMs to discover and call enterprise tools — it decouples agents from specific APIs.',
+'ReAct (Reason+Act loop) is the core agent execution pattern — Thought → Action → Observation → repeat.',
+'LangGraph models workflows as state machines — checkpointing enables resumable, durable execution.',
+'HITL gates must sit before irreversible actions — never auto-approve on timeout, always default to reject.',
+'Observability requires trace_id that flows end-to-end — logs alone are insufficient for agent debugging.',
+];
+var TOP5=[
+['The relationship between data platform, governance, and agent layer',
+ 'Data platform = facts. Governance = access rules. Agent layer = uses facts + respects rules to take action. Governance lives in UC, not the agent.'],
+['How Unity Catalog enforces access across all workspaces',
+ 'One metastore. Three-level namespace. Row filters and column masks evaluated at query time. Every access logged. Cannot be bypassed by any agent.'],
+['How an agent handles a multi-step workflow with a HITL gate',
+ 'ReAct loop plans and executes steps. Before irreversible action: serialize state → notify human → pause. On approval: resume from checkpoint. On rejection: abort gracefully.'],
+['Why semantic caching matters for cost at enterprise scale',
+ 'Business users ask similar questions daily. Embed query, cache responses, serve from cache on similarity > threshold. 40% hit rate = 40% LLM cost reduction at no quality loss.'],
+['How you would diagnose a failed agent workflow',
+ 'Pull trace by trace_id. Check routing decision. Check each tool call (args, result, latency). Check context window usage. Check for loop detection triggers. Identify exact failure step.'],
+];
+var TOP3=[
+['Governed Data Lake with NL Query','Beginner — shows Delta + UC + DLT + Genie end-to-end'],
+['Agentic Data Q&A System','Intermediate — shows tool calling, LangGraph, HITL, observability'],
+['Multi-Agent Enterprise Workflow Platform','Advanced — shows orchestration, parallel execution, security, cost dashboard'],
+];
+
+// ─── RENDER FUNCTIONS ───────────────────────────────────────────
+function renderConcepts(){
+  var c=document.getElementById('concepts-container');
+  CONCEPTS.forEach(function(con){
+    var inner=[
+      mkInner('What it is', con.what),
+      mkInner('Why it matters', con.why),
+      mkInner('How it fits in the platform', con.fits),
+      mkInner('What to learn first', '<ul>'+con.learn.split('. ').filter(Boolean).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'),
+      mkInner('Interview questions', '<ul>'+con.interview.map(function(q){return '<li>'+q+'</li>'}).join('')+'</ul>'),
+      mkInner('Hands-on exercise', con.exercise + (con.code ? '<pre>'+con.code+'</pre>': '')),
+    ].join('');
+    c.innerHTML += mkAcc(con.color, con.title, inner);
+  });
+}
+
+function renderRoadmap(){
+  var c=document.getElementById('roadmap-container');
+  WEEKS.forEach(function(w){
+    var colorMap={b:'#60a5fa',p:'#c084fc',g:'#4ade80',y:'#fbbf24',r:'#f87171',t:'#2dd4bf'};
+    var col=colorMap[w.color]||'#818cf8';
+    var html='<div class="week"><button class="week-h" onclick="togWeek(this)">'
+      +'<span style="font-size:20px;font-weight:900;color:'+col+';width:36px">W'+w.n+'</span>'
+      +'<div><div style="font-weight:700;color:#fff;font-size:14px">'+w.title+'</div>'
+      +'<div style="font-size:11px;color:#64748b;margin-top:2px">'+w.goal+'</div></div>'
+      +'</button>'
+      +'<div class="week-b"><div class="g2" style="margin-bottom:12px">'
+      +'<div><div class="label" style="color:'+col+'">Daily Topics</div><ul>'
+      +w.days.map(function(d){return '<li style="font-size:12px">'+d+'</li>'}).join('')
+      +'</ul></div>'
+      +'<div><div class="label" style="color:'+col+'">Practice Tasks</div><ul>'
+      +w.tasks.map(function(t){return '<li style="font-size:12px">'+t+'</li>'}).join('')
+      +'</ul></div></div>'
+      +'<div class="box box-g"><b>✓ Week '+w.n+' Checkpoint:</b> '+w.checkpoint+'</div>'
+      +'</div></div>';
+    c.innerHTML += html;
+  });
+}
+
+function renderProjects(){
+  var c=document.getElementById('projects-container');
+  PROJECTS.forEach(function(p){
+    var colorMap={beginner:['c-g','#4ade80'],intermediate:['c-y','#fbbf24'],advanced:['c-r','#f87171']};
+    var cm=colorMap[p.level]||colorMap.beginner;
+    var html='<div class="acc '+cm[0]+'">'
+      +'<button class="acc-head" onclick="tog(this)">'
+      +'<span class="badge '+p.badge+'" style="margin-right:8px">'+p.level.toUpperCase()+'</span>'
+      +p.title+'<span class="arr">▼</span></button>'
+      +'<div class="acc-body"><div class="g2">'
+      +'<div><div class="label">Problem</div><p style="font-size:13px">'+p.problem+'</p>'
+      +'<div class="label" style="margin-top:10px">Architecture</div><p style="font-size:13px">'+p.arch+'</p>'
+      +'<div class="label" style="margin-top:10px">Tools</div><ul>'+p.tools.map(function(t){return '<li style="font-size:12px">'+t+'</li>'}).join('')+'</ul></div>'
+      +'<div><div class="label">Implementation Steps</div><ol>'+p.steps.map(function(s){return '<li style="font-size:12px">'+s+'</li>'}).join('')+'</ol>'
+      +'<div class="label" style="margin-top:10px">Expected Output</div><p style="font-size:12px;color:#86efac">'+p.output+'</p>'
+      +'<div class="label" style="margin-top:10px">Demonstrates</div><p style="font-size:12px;color:#d8b4fe">'+p.demonstrates+'</p></div>'
+      +'</div></div></div>';
+    c.innerHTML += html;
+  });
+}
+
+function renderIQ(listId, data, color){
+  var c=document.getElementById(listId);
+  data.forEach(function(q,i){
+    c.innerHTML += mkQ(i+1, q[0], q[1], q[2]||color);
+  });
+}
+
+function renderCheatsheet(){
+  var c=document.getElementById('cheatsheet-container');
+  CHEAT_SECTIONS.forEach(function(s){
+    var rows=s.rows.map(function(r){return '<tr><td style="color:#e2e8f0;font-weight:600;white-space:nowrap">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
+    c.innerHTML += mkAcc(s.color, s.title,
+      '<table><tr><th>Term</th><th>Definition</th></tr>'+rows+'</table>');
+  });
+}
+
+function renderFinal(){
+  var c=document.getElementById('final-container');
+
+  // Top 10
+  var t10='<div class="acc c-b"><button class="acc-head" onclick="tog(this)">🔟 Top 10 Things You Must Know<span class="arr">▼</span></button><div class="acc-body"><ol>'
+    +TOP10.map(function(t){return '<li style="color:#93c5fd;font-size:13px;margin-bottom:6px">'+t+'</li>'}).join('')
+    +'</ol></div></div>';
+
+  // Top 5
+  var t5='<div class="acc c-p"><button class="acc-head" onclick="tog(this)">5️⃣ Top 5 Things to Explain Clearly<span class="arr">▼</span></button><div class="acc-body"><div class="inner-list">'
+    +TOP5.map(function(t,i){
+      return mkInner('<b style="color:#c084fc">'+(i+1)+'. '+t[0]+'</b>', t[1]);
+    }).join('')+'</div></div></div>';
+
+  // Top 3 demos
+  var t3='<div class="acc c-g"><button class="acc-head" onclick="tog(this)">3️⃣ Top 3 Demo Projects<span class="arr">▼</span></button><div class="acc-body"><div class="g3">'
+    +TOP3.map(function(p,i){
+      return '<div class="bx"><div style="color:#4ade80;font-size:20px;font-weight:900;margin-bottom:6px">'+(i+1)+'</div>'
+        +'<div style="font-weight:700;color:#fff;font-size:13px;margin-bottom:4px">'+p[0]+'</div>'
+        +'<div style="color:#64748b;font-size:12px">'+p[1]+'</div></div>';
+    }).join('')+'</div></div></div>';
+
+  // Final note
+  var note='<div class="box box-g" style="margin-top:16px">'
+    +'<b>The one-sentence pitch for any interview:</b><br>'
+    +'"I understand how to build and operate a governed enterprise data platform on Databricks, '
+    +'and how to build agentic AI workflows on top of it that are secure, observable, resumable, '
+    +'and cost-efficient — not just theoretically, but with the ability to implement each piece."'
+    +'</div>';
+
+  c.innerHTML = t10 + t5 + t3 + note;
+}
+
+// ─── INIT ────────────────────────────────────────────────────────
+window.onload=function(){
+  renderConcepts();
+  renderRoadmap();
+  renderProjects();
+  renderIQ('tech-list', TECH_QS, 'b');
+  renderIQ('design-list', DESIGN_QS, 'p');
+  renderIQ('scenario-list', SCENARIO_QS, 'r');
+  renderCheatsheet();
+  renderFinal();
+};
+</script>
+</body>
+</html>
